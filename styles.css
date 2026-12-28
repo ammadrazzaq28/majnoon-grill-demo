@@ -254,3 +254,7 @@ fieldset{padding-top:18px}
 @media (max-width:359px){.type-pill svg{display:none}}
 .hero h1 .l4{margin-top:-.32em}
 @media (max-width:400px){.top-call{display:none}}
+/* customise headings: 24px above, 8px below */
+#cuForm fieldset{padding:0;margin:0}
+#cuForm legend{float:left;width:100%;margin:24px 0 8px;padding:0}
+#cuForm .opts{clear:both}
