@@ -8,6 +8,7 @@
        "size", "spice", "extras", "remove"
      Leave opts empty [] to add the item straight to the order.
    • img: file name inside the img/ folder (only used where a photo is shown).
+   • shawarmas: number of shawarmas in a deal; the customer picks Beef or Chicken for each.
    ========================================================== */
 
 window.MAJNOON = {
@@ -85,7 +86,7 @@ window.MAJNOON = {
 
   deals: [
     { id: "deal-solo",   name: "Solo Deal",   desc: "1 Beef Shawarma, 1 Fries, 1 Soft Drink",                                   price: 990,  img: "deal-solo.webp",   opts: ["spice"] },
-    { id: "deal-duo",    name: "Duo Deal",    desc: "2 Shawarmas (beef or chicken), 2 Fries, 2 Soft Drinks",                     price: 1890, img: "deal-duo.webp",    opts: ["spice"] },
-    { id: "deal-family", name: "Family Deal", desc: "4 Shawarmas, 1 Grilled Half Chicken, 2 Fries, Hummus, 1.5 L Soft Drink",     price: 4290, img: "deal-family.webp", opts: ["spice"] }
+    { id: "deal-duo",    name: "Duo Deal",    desc: "2 Shawarmas (beef or chicken), 2 Fries, 2 Soft Drinks",                     price: 1890, img: "deal-duo.webp",    opts: ["spice"], shawarmas: 2 },
+    { id: "deal-family", name: "Family Deal", desc: "4 Shawarmas, 1 Grilled Half Chicken, 2 Fries, Hummus, 1.5 L Soft Drink",     price: 4290, img: "deal-family.webp", opts: ["spice"], shawarmas: 4 }
   ]
 };
