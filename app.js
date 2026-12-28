@@ -29,6 +29,11 @@
   function optText(item, o) {
     var parts = [];
     if (!o) return "";
+    if (o.fill && o.fill.length) {
+      var nb = o.fill.filter(function (f) { return f === "Beef"; }).length, nc = o.fill.length - nb, fp = [];
+      if (nb) fp.push(nb + " beef"); if (nc) fp.push(nc + " chicken");
+      parts.push(fp.join(" + ") + " shawarma");
+    }
     if (item.large && o.size) parts.push(o.size);
     if (o.spice) parts.push(o.spice === "Majnoon hot" ? o.spice : o.spice + " spice");
     var XT = { garlic: "extra garlic", cheese: "cheese", fries: "fries inside", pickles: "extra pickles" };
@@ -108,7 +113,7 @@
   }
 
   /* ---------- customise window ---------- */
-  var cu = { item: null, qty: 1, editIndex: -1 };
+  var cu = { item: null, qty: 1, editIndex: -1 }, nudge;
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-add]");
     if (!b) return;
@@ -136,6 +141,13 @@
         radio("size", "Regular", "Regular", opts.size !== "Large", rs(item.price)) +
         radio("size", "Large", "Large", opts.size === "Large", rs(item.large)) + "</div></fieldset>";
     }
+    if (item.shawarmas) {
+      for (var k = 0; k < item.shawarmas; k++) {
+        var cf = (opts.fill && opts.fill[k]) || "Beef";
+        h += '<fieldset><legend>Shawarma ' + (k + 1) + '</legend><div class="opts">' +
+          radio("fill" + k, "Beef", "Beef", cf === "Beef") + radio("fill" + k, "Chicken", "Chicken", cf === "Chicken") + "</div></fieldset>";
+      }
+    }
     if (o.indexOf("spice") > -1) {
       h += '<fieldset><legend>Spice</legend><div class="opts">' + D.spices.map(function (s, n) {
         var cur = opts.spice || "Medium";
@@ -160,6 +172,10 @@
     var f = $("#cuForm"), o = {};
     var s = f.querySelector('[name="size"]:checked'); if (s) o.size = s.value;
     var p = f.querySelector('[name="spice"]:checked'); if (p) o.spice = p.value;
+    if (cu.item && cu.item.shawarmas) {
+      o.fill = [];
+      for (var k = 0; k < cu.item.shawarmas; k++) { var c = f.querySelector('[name="fill' + k + '"]:checked'); o.fill.push(c ? c.value : "Beef"); }
+    }
     o.extras = $$('[name="extras"]:checked', f).map(function (i) { return i.value; });
     o.remove = $$('[name="remove"]:checked', f).map(function (i) { return i.value; });
     return o;
@@ -169,7 +185,15 @@
     var p = unitPrice(cu.item, readCustom()) * cu.qty;
     $("#cuAdd").textContent = (cu.editIndex >= 0 ? "Update · " : "Add · ") + rs(p);
   }
-  $("#cuForm").addEventListener("change", updateCustom);
+  var CLASH = { "extras:pickles": "remove:pickles", "remove:pickles": "extras:pickles", "extras:garlic": "remove:sauce", "remove:sauce": "extras:garlic" };
+  $("#cuForm").addEventListener("change", function (e) {
+    var t = e.target, other = CLASH[t.name + ":" + t.value];
+    if (t.checked && other) {
+      var p = other.split(":"), el = $("#cuForm").querySelector('[name="' + p[0] + '"][value="' + p[1] + '"]');
+      if (el) el.checked = false;
+    }
+    updateCustom();
+  });
   $("#cuMinus").addEventListener("click", function () { if (cu.qty > 1) { cu.qty--; updateCustom(); } });
   $("#cuPlus").addEventListener("click", function () { if (cu.qty < 20) { cu.qty++; updateCustom(); } });
   $("#cuAdd").addEventListener("click", function () {
@@ -188,7 +212,7 @@
     if (ex) ex.qty += qty; else state.cart.push({ id: item.id, opts: opts, qty: qty });
     save(); renderBar(true);
     toast(qty + " × " + item.name + " added");
-    if (!state.type) setTimeout(function () { toast("Now choose Delivery, Takeaway or Car dine-in"); }, 1600);
+    if (!state.type) nudge = setTimeout(function () { if ($("#cart").hidden) toast("Now choose Delivery, Takeaway or Car dine-in"); }, 1600);
   }
 
   /* ---------- bottom bar ---------- */
@@ -198,7 +222,7 @@
     $("#barTotal").textContent = rs(total());
     if (bump) { var b = $("#bar"); b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump"); }
   }
-  $("#barBtn").addEventListener("click", function () { renderCart(); openSheet($("#cart")); });
+  $("#barBtn").addEventListener("click", function () { hideToast(); renderCart(); openSheet($("#cart")); });
 
   /* ---------- cart ---------- */
   var FIELDS = {
@@ -207,7 +231,7 @@
     car: [["name", "Your name", "text", "name"], ["phone", "Mobile number", "tel", "tel"], ["carModel", "Car model", "text", ""], ["carColour", "Car colour", "text", ""], ["plate", "Number plate", "text", ""]]
   };
   var PH = { name: "e.g. Ali Raza", phone: "03XX XXXXXXX", address: "House, street, block, area", landmark: "e.g. near Valencia Club gate", carModel: "e.g. Alto", carColour: "e.g. White", plate: "e.g. LEA-1234", notes: "e.g. extra napkins, ring the bell" };
-  var PICKUP = ["As soon as possible (about 20 min)", "In 30 minutes", "In 45 minutes", "In 1 hour", "In 1.5 hours"];
+  var PICKUP = ["As soon as possible", "In 30 minutes", "In 45 minutes", "In 1 hour", "In 1.5 hours"];
   var CHANGE = ["Exact cash", "Change for Rs 1,000", "Change for Rs 5,000"];
 
   function field(f) {
@@ -333,6 +357,7 @@
 
   /* ---------- toast ---------- */
   var tt;
+  function hideToast() { clearTimeout(tt); clearTimeout(nudge); $("#toast").classList.remove("on"); }
   function toast(m) { var t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(function () { t.classList.remove("on"); }, 2200); }
 
   /* ---------- init ---------- */
