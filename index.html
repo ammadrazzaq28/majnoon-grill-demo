@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1C1917">
+<title>Majnoon Grill – Order online (concept demo)</title>
+<meta name="description" content="Concept demo of an online ordering page for Majnoon Grill, Lebanese street food in Valencia Town, Lahore.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="preload" as="image" href="img/hero.webp">
+</head>
+<body>
+
+<div class="demo-bar" role="note">Concept demo by BugFix Technologies. Not the official Majnoon Grill website.</div>
+
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#hero" aria-label="Majnoon Grill, back to top">Majnoon <span>Grill</span></a>
+    <button class="type-pill" id="typePill" type="button" aria-label="Change order type">
+      <span class="dot" aria-hidden="true"></span><span id="typePillText">Choose order type</span>
+      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    </button>
+    <a class="top-call" href="tel:+923256256666" aria-label="Call Majnoon Grill">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>
+      <span>Call</span>
+    </a>
+  </div>
+</header>
+
+<main>
+  <!-- 1. TOP -->
+  <section class="hero" id="hero" aria-labelledby="hero-h">
+    <div class="hero-img" aria-hidden="true">
+      <img src="img/hero.webp" alt="" fetchpriority="high" onerror="this.remove()">
+      <div class="hero-fallback"><span>Beef<br>Shawarma</span></div>
+    </div>
+    <div class="embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="wrap hero-in">
+      <p class="kicker">Lebanese street food · Valencia Town, Lahore</p>
+      <h1 id="hero-h"><span class="l1">Shawarma</span> <span class="l2">worth going</span> <span class="l3">majnoon</span> <span class="l4">for.</span></h1>
+      <p class="hero-sub">Pick how you want it, add your food, and send the order on WhatsApp in under a minute.</p>
+      <div class="types" role="radiogroup" aria-label="Order type" id="types">
+        <button type="button" role="radio" aria-checked="false" data-type="delivery">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 9h15v12H3zM18 13h6l4 5v3h-10z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="8" cy="23" r="2.6" fill="currentColor"/><circle cx="23" cy="23" r="2.6" fill="currentColor"/></svg>
+          <b>Delivery</b><small>To your door</small>
+        </button>
+        <button type="button" role="radio" aria-checked="false" data-type="takeaway">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 11h18l-2 17H9zM12 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
+          <b>Takeaway</b><small>Pick up at the shop</small>
+        </button>
+        <button type="button" role="radio" aria-checked="false" data-type="car">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 19l2.5-7A3 3 0 0 1 10.3 10h11.4a3 3 0 0 1 2.8 2l2.5 7v5H5z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M5 19h22" stroke="currentColor" stroke-width="2.4"/><circle cx="10" cy="22" r="1.6" fill="currentColor"/><circle cx="22" cy="22" r="1.6" fill="currentColor"/></svg>
+          <b>Car dine-in</b><small>We bring it to your car</small>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. BESTSELLERS -->
+  <section class="sec" id="best" aria-labelledby="best-h">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="best-h">Bestsellers</h2><p class="sample">Sample menu and prices for demo</p></div>
+      <div class="best-grid" id="bestGrid"></div>
+    </div>
+  </section>
+
+  <!-- 3. FULL MENU -->
+  <section class="sec menu" id="menu" aria-labelledby="menu-h">
+    <div class="wrap"><h2 id="menu-h">Full menu</h2></div>
+    <nav class="tabs" id="tabs" aria-label="Menu categories"><div class="wrap tabs-in" id="tabsIn"></div></nav>
+    <div class="wrap" id="menuList"></div>
+  </section>
+
+  <!-- 5. DEALS -->
+  <section class="sec" id="deals" aria-labelledby="deals-h">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="deals-h">Deals</h2></div>
+      <div class="deal-grid" id="dealGrid"></div>
+    </div>
+  </section>
+
+  <!-- 6. LOCATION -->
+  <section class="sec loc" id="location" aria-labelledby="loc-h">
+    <div class="wrap loc-in">
+      <div>
+        <h2 id="loc-h">Find us</h2>
+        <p class="addr">Shop 4, Plaza 11B, Commercial Block D,<br>Valencia Town, Lahore</p>
+        <p class="timings">Call to confirm today's timings</p>
+        <div class="loc-btns">
+          <a class="btn btn-fire" href="tel:+923256256666">Call 0325 6256666</a>
+          <a class="btn btn-line" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Shop%204%2C%20Plaza%2011B%2C%20Commercial%20Block%20D%2C%20Valencia%20Town%2C%20Lahore">Get directions</a>
+        </div>
+      </div>
+      <ul class="loc-facts">
+        <li><b>Delivery</b><span>Share your address and nearest landmark when you order.</span></li>
+        <li><b>Takeaway</b><span>Choose a pickup time and collect at the counter.</span></li>
+        <li><b>Car dine-in</b><span>Park outside, tell us your car and plate, and we bring the food to you.</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><b>Majnoon Grill</b> · Lebanese street food · Valencia Town, Lahore</p>
+    <p class="small">Concept demo by BugFix Technologies. Not the official Majnoon Grill website. Menu items and prices shown are samples.</p>
+  </div>
+</footer>
+
+<!-- Always-visible bottom bar -->
+<div class="bar" id="bar">
+  <div class="wrap bar-in">
+    <div class="bar-info"><span id="barCount">0 items</span><b id="barTotal">Rs 0</b></div>
+    <button class="btn btn-fire" id="barBtn" type="button">View order</button>
+  </div>
+</div>
+
+<!-- Order type sheet (change any time) -->
+<div class="sheet-wrap" id="typeSheet" hidden>
+  <div class="sheet small" role="dialog" aria-modal="true" aria-labelledby="ts-h">
+    <div class="sheet-head"><h3 id="ts-h">How do you want your order?</h3><button class="x" type="button" data-close aria-label="Close">×</button></div>
+    <div class="types types-sheet" role="radiogroup" aria-label="Order type"></div>
+  </div>
+</div>
+
+<!-- Customise window -->
+<div class="sheet-wrap" id="custom" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cu-h">
+    <div class="sheet-head"><div><h3 id="cu-h">Item</h3><p class="cu-desc" id="cuDesc"></p></div><button class="x" type="button" data-close aria-label="Close">×</button></div>
+    <form id="cuForm" class="sheet-body"></form>
+    <div class="sheet-foot">
+      <div class="qty" aria-label="Quantity"><button type="button" id="cuMinus" aria-label="Decrease quantity">−</button><span id="cuQty" aria-live="polite">1</span><button type="button" id="cuPlus" aria-label="Increase quantity">+</button></div>
+      <button class="btn btn-fire grow" id="cuAdd" type="button">Add · Rs 0</button>
+    </div>
+  </div>
+</div>
+
+<!-- Cart -->
+<div class="sheet-wrap" id="cart" hidden>
+  <div class="sheet tall" role="dialog" aria-modal="true" aria-labelledby="ca-h">
+    <div class="sheet-head"><h3 id="ca-h">Your order</h3><button class="x" type="button" data-close aria-label="Close">×</button></div>
+    <div class="sheet-body" id="cartBody"></div>
+    <div class="sheet-foot col">
+      <div class="total-row"><span>Total</span><b id="cartTotal">Rs 0</b></div>
+      <button class="btn btn-wa grow" id="sendBtn" type="button">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.28-.2-.57-.34M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.22-3.74.99 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.89-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.43 9.89-9.88 9.89m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41"/></svg>
+        Send order on WhatsApp
+      </button>
+      <p class="confirm-note">Your order is confirmed once the shop replies on WhatsApp.</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="menu-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
